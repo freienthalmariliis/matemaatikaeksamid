@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Põhikooli matemaatika eksamid 2013–2026 | Harjutusleht</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 1.75rem;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .progress-info {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 200px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.3s ease;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+    .control-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    select, input[type="search"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    select:focus, input[type="search"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .grade-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .grade-banner strong { font-weight: 700; }
+
+    .stats-line {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+    .card.solved {
+      border-left: 5px solid var(--success);
+      background: #fcfffd;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .badge-year {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-optional {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .solved-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .solved-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .card-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .statement {
+      margin: 0 0 1rem;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+    .btn-primary:hover { background: #dbeafe; }
+
+    .panel {
+      display: none;
+      margin-top: 0.95rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+    }
+    .panel.open { display: block; }
+    .panel-solution {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      white-space: pre-line;
+    }
+    .panel-rubric {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .rubric-table th, .rubric-table td {
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 1px solid #fde68a;
+    }
+    .rubric-table th {
+      font-weight: 700;
+      color: #92400e;
+    }
+    .rubric-pts {
+      font-weight: 700;
+      white-space: nowrap;
+      width: 90px;
+      color: #92400e;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Põhikooli matemaatika eksamid 2013–2026</h1>
+      <p>Harjutusülesanded teemade ja aastate kaupa koos lahenduste, valikülesannete märgiste ja hindamismaatriksitega.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-card">
+      <div class="progress-info">
+        Edusammud: <span id="solvedCount">0</span> / <span id="totalCount">0</span> ülesannet lahendatud
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <button class="btn-reset" id="resetProgress">Lähtesta edusammud</button>
+    </section>
+
+    <section class="controls">
+      <div class="control-group">
+        <label for="yearFilter">Aasta</label>
+        <select id="yearFilter">
+          <option value="all">Kõik aastad (2013–2026)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="topicFilter">Teema</label>
+        <select id="topicFilter">
+          <option value="all">Kõik teemad</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="searchInput">Otsing</label>
+        <input type="search" id="searchInput" placeholder="Otsi tekstist, nt parabool, silinder..." />
+      </div>
+    </section>
+
+    <div class="grade-banner" id="gradeBanner"></div>
+    <div class="stats-line" id="statsLine"></div>
+    <section class="cards" id="cardsContainer"></section>
+  </main>
+
+  <footer>
+    Põhikooli matemaatika lõpueksamite harjutuskeskkond · 2020. aastal lõpueksameid ei toimunud.
+  </footer>
+
+  <script>
+    const GRADE_SCALES = {
+      default: "Kokku 50 punkti. Hinnete skaala: 45–50 p (90–100%) „5“ · 38–44 p (75–89%) „4“ · 25–37 p (50–74%) „3“ · 10–24 p (20–49%) „2“ · 0–9 p „1“.",
+      2015: "2015. aasta erisus: kokku 48 punkti (4. ülesanne oli 6 punkti). Hinnete skaala: 43–48 p „5“ · 36–42 p „4“ · 24–35 p „3“ · 10–23 p „2“ · 0–9 p „1“.",
+      2013: "2013. aasta ametlikku hindamisjuhendit ei ole kaasas; kasutatakse standardset 8 p / 10 p loogikat."
+    };
+
+    const PROBLEMS = [
+      // 2026
+      {
+        id: "2026-1", year: 2026, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "On antud avaldised $A = \\frac{1}{x+y} \\cdot \\left(\\frac{x}{y} - \\frac{y}{x}\\right)$ ja $B = \\frac{2x-y}{xy}$.\n1. Lihtsusta avaldis $A$.\n2. Kasuta lihtsustatud avaldist $A$ ja näita, et $B - A = \\frac{1}{y}$.",
+        solution: "1. $A = \\frac{1}{x+y} \\cdot \\frac{x^2-y^2}{xy} = \\frac{(x+y)(x-y)}{(x+y)xy} = \\frac{x-y}{xy}$.\n2. $B - A = \\frac{2x-y}{xy} - \\frac{x-y}{xy} = \\frac{2x-y-x+y}{xy} = \\frac{x}{xy} = \\frac{1}{y}$.",
+        rubric: [
+          { step: "Murdude ühise nimetaja leidmine ja lahutamine avaldises A", pts: 2 },
+          { step: "Korrutamine, ruutude vahe valemi rakendamine ja taandamine (A)", pts: 3 },
+          { step: "Miinusmärgi arvestamine ja lugeja koondamine (B - A)", pts: 2 },
+          { step: "Murru taandamine ja tõestuse lõpetamine", pts: 1 }
+        ]
+      },
+      {
+        id: "2026-2", year: 2026, number: 2, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Maial on 500 g batoonikesi (40 kommi), Liisil 400 g marmelaadikomme (20 kommi). Batoonikestest $\\frac{2}{5}$ on vahvlibatoonikesed, $15\\%$ jogurtibatoonikesed ning ülejäänud jagunevad võrdselt kakao- ja piimabatoonikesteks.\n1. Mitu grammi kaalub üks batoonike?\n2. Mitu kakaobatoonikest oli Maia pakis?\n3. Kommid segatakse ühte kotti. Leia tõenäosus, et juhuslikult võetud komm on: 1) marmelaadikomm; 2) piimabatoonike.",
+        solution: "1. $500 : 40 = 12,5\\text{ g}$.\n2. Vahvli: $\\frac{2}{5}\\cdot 40 = 16$, jogurti: $0,15\\cdot 40 = 6$. Üle jääb $40 - 16 - 6 = 18$, kakaobatoonikesi on $18 : 2 = 9$.\n3. Kokku on $60$ kommi.\n   1) $P(\\text{marmelaad}) = \\frac{20}{60} = \\frac{1}{3}$.\n   2) $P(\\text{piimabatoonike}) = \\frac{9}{60} = \\frac{3}{20}$.",
+        rubric: [
+          { step: "Ühe batoonikese kaalu leidmine (12,5 g)", pts: 1 },
+          { step: "Vahvli-, jogurti- ja kakaobatoonikeste arvu leidmine", pts: 4 },
+          { step: "Kõikide võimaluste arvu määramine (60) ja kaks tõenäosust", pts: 3 }
+        ]
+      },
+      {
+        id: "2026-3", year: 2026, number: 3, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Lahenda võrrandisüsteem $\\begin{cases} 3(x-1) = 2(2y+0,5) \\\\ \\frac{x}{2} - \\frac{y}{3} = 1 \\end{cases}$.\nKontrolli kirjalikult lahendi õigsust.",
+        solution: "I võrrand: $3x - 3 = 4y + 1 \\implies 3x - 4y = 4$.\nII võrrand ($\\cdot 6$): $3x - 2y = 6$.\nLahutades saame $-2y = -2 \\implies y = 1$.\nAsendades: $3x - 2(1) = 6 \\implies 3x = 8 \\implies x = 2\\frac{2}{3}$.\nKontroll: $v_1 = 3(2\\frac{2}{3}-1) = 5, p_1 = 2(2+0,5) = 5$; $v_2 = \\frac{4}{3}-\\frac{1}{3} = 1, p_2 = 1$.",
+        rubric: [
+          { step: "Sulgude avamine ja esimese võrrandi normaalkuju", pts: 2 },
+          { step: "Süsteemi lahendamine liitmis- või asendusvõttega (x = 2 2/3, y = 1)", pts: 4 },
+          { step: "Lahendi õigsuse kirjalik kontroll algvõrrandites", pts: 2 }
+        ]
+      },
+      {
+        id: "2026-4", year: 2026, number: 4, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "1. On antud ruutfunktsioon $y = x^2 + 4x$. Arvuta kirjalikult: 1) nullkohad; 2) haripunkti $H$ koordinaadid.\n2. Leia lineaarfunktsiooni $y = 2x + 3$ graafiku ja $y$-telje lõikepunkti koordinaadid.\n3. Joonesta mõlema funktsiooni graafikud samasse koordinaatteljestikku.",
+        solution: "1. 1) $x(x+4)=0 \\implies x_1 = 0, x_2 = -4$.\n   2) $x_h = \\frac{0+(-4)}{2} = -2$, $y_h = (-2)^2 + 4(-2) = -4 \\implies H(-2; -4)$.\n2. $x = 0 \\implies y = 3$. Lõikepunkt on $L(0; 3)$.",
+        rubric: [
+          { step: "Ruutfunktsiooni nullkohtade arvutamine", pts: 2 },
+          { step: "Haripunkti koordinaatide arvutamine H(-2; -4)", pts: 2 },
+          { step: "Lineaarfunktsiooni ja y-telje lõikepunkti leidmine (0; 3)", pts: 1 },
+          { step: "Parabooli (2 p) ja sirge (1 p) joonestamine", pts: 3 }
+        ]
+      },
+      {
+        id: "2026-5", year: 2026, number: 5, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Ruudu $ABCD$ ühele küljele on joonestatud täisnurkne kolmnurk $CDE$, mille kaatetid on $36\\text{ cm}$ ja $15\\text{ cm}$.\n1. Arvuta viisnurga $ABCED$ ümbermõõt.\n2. Arvuta viisnurga $ABCED$ pindala.",
+        solution: "1. Ruudu külg $CD = \\sqrt{36^2 + 15^2} = \\sqrt{1521} = 39\\text{ cm}$.\n   Ümbermõõt $P = 3\\cdot 39 + 36 + 15 = 168\\text{ cm}$.\n2. $S = 39^2 + \\frac{36\\cdot 15}{2} = 1521 + 270 = 1791\\text{ cm}^2$.",
+        rubric: [
+          { step: "Pythagorase teoreem (CD = 39 cm) ja ümbermõõdu arvutamine (168 cm)", pts: 4 },
+          { step: "Ruudu ja kolmnurga pindala ning kogupindala (1791 cm²)", pts: 4 }
+        ]
+      },
+      {
+        id: "2026-6", year: 2026, number: 6, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Telgi põhjaks on ristkülik, mille üks külg on $210\\text{ cm}$. Telgi kumbki otsasein on võrdhaarne kolmnurk kõrgusega $80\\text{ cm}$ ja tipunurgaga $84^\\circ$. Arvuta, mitu ruutmeetrit kangast kulub telgi valmistamiseks (põhi, otsaseinad ja katus).",
+        solution: "$210\\text{ cm} = 2,1\\text{ m}$, $80\\text{ cm} = 0,8\\text{ m}$. Poole tipunurga väärtus on $42^\\circ$.\nPool alust: $x = 0,8\\cdot\\tan 42^\\circ \\approx 0,72\\text{ m}$, alus $1,44\\text{ m}$.\nHaar: $c = \\frac{0,8}{\\cos 42^\\circ} \\approx 1,08\\text{ m}$.\nOtsaseina pindala: $S_p = \\frac{1,44\\cdot 0,8}{2} = 0,576\\text{ m}^2$.\nPõhja ja katuse pindala: $(1,44 + 2\\cdot 1,08)\\cdot 2,1 = 7,56\\text{ m}^2$.\nKogukulu: $2\\cdot 0,576 + 7,56 \\approx 8,7\\text{ m}^2$.",
+        rubric: [
+          { step: "Mõõtühikute teisendamine ja teravnurga leidmine (42° või 48°)", pts: 2 },
+          { step: "Trigonomeetria ja Pythagorase teoreemiga kolmnurga külgede leidmine", pts: 3 },
+          { step: "Võrdhaarse kolmnurga aluse ja pindala arvutamine", pts: 2 },
+          { step: "Prisma külgpindala ja kogu kanga kanga kogukulu leidmine (~8,7 m²)", pts: 3 }
+        ]
+      },
+      {
+        id: "2026-7", year: 2026, number: 7, points: 10, isOptional: true,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Kui kolme järjestikuse paarisarvu ruutude summat vähendada $10$ võrra, siis saadakse arv $2026$. Leia kõik sellised kolm paarisarvu.",
+        solution: "Olgu arvud $x-2$, $x$ ja $x+2$.\n$(x-2)^2 + x^2 + (x+2)^2 - 10 = 2026$\n$3x^2 + 8 - 10 = 2026 \\implies 3x^2 = 2028 \\implies x^2 = 676 \\implies x = \\pm 26$.\nVastus: $-28, -26, -24$ või $24, 26, 28$.",
+        rubric: [
+          { step: "Kolme järjestikuse paarisarvu kirjeldamine", pts: 1 },
+          { step: "Võrrandi koostamine ja sulgude avamine", pts: 4 },
+          { step: "Sarnaste liikmete koondamine ja ruutvõrrandi lahendamine", pts: 3 },
+          { step: "Mõlema sobiva arvukolmiku esitamine vastuses", pts: 2 }
+        ]
+      },
+
+      // 2025
+      {
+        id: "2025-1", year: 2025, number: 1, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Klassis on 25 õpilast. Testitulemused olid: 6, 9, 5, 9, 10, 6, 8, 9, 6, 7, 6, 6, 7, 10, 5, 7, 5, 10, 6, 7, 4, 6, 8, 6 ja 9 punkti.\n1. Koosta sagedustabel.\n2. Arvuta aritmeetiline keskmine.\n3. Milline tulemus esines kõige sagedamini ja kui suur osa õpilastest selle sai?\n4. Arvuta tõenäosus, et juhuslikult valitud õpilase tulemus oli suurem kui 7 punkti.",
+        solution: "1. Sagedused: 4→1, 5→3, 6→8, 7→4, 8→2, 9→4, 10→3.\n2. Summa $177$. Keskmine $177 : 25 = 7,08$ punkti.\n3. Kõige sagedamini $6$ punkti, sai $\\frac{8}{25}$ ($32\\%$) õpilastest.\n4. Üle 7 punkti: $2+4+3=9$ õpilast. $P = \\frac{9}{25} = 0,36$.",
+        rubric: [
+          { step: "Sagedustabeli koostamine", pts: 2 },
+          { step: "Aritmeetilise keskmise arvutamine (7,08)", pts: 2 },
+          { step: "Moodi (6 p) ja osamäära (8/25) leidmine", pts: 2 },
+          { step: "Tõenäosuse arvutamine (9/25)", pts: 2 }
+        ]
+      },
+      {
+        id: "2025-2", year: 2025, number: 2, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Lihtsusta avaldis $(x-2)^2 - x(x-4) + \\frac{6(x^2-9)}{3x+9}$.",
+        solution: "$= x^2 - 4x + 4 - x^2 + 4x + \\frac{6(x+3)(x-3)}{3(x+3)} = 4 + 2(x-3) = 2x - 2$.",
+        rubric: [
+          { step: "Vahe ruudu valemi rakendamine avaldises (x-2)²", pts: 2 },
+          { step: "Sulgude avamine avaldises -x(x-4)", pts: 2 },
+          { step: "Murru lugeja ja nimetaja tegurdamine, taandamine ja koondamine", pts: 4 }
+        ]
+      },
+      {
+        id: "2025-3", year: 2025, number: 3, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Võrdhaarse kolmnurga alus on $12\\text{ cm}$ ja haar $10\\text{ cm}$.\n1. Arvuta alusele tõmmatud kõrguse pikkus.\n2. Arvuta kolmnurga pindala.\n3. Arvuta haarale tõmmatud kõrguse pikkus.\n4. Mitme protsendi võrra on alus pikem haarast?",
+        solution: "1. $h = \\sqrt{10^2 - 6^2} = 8\\text{ cm}$.\n2. $S = \\frac{12\\cdot 8}{2} = 48\\text{ cm}^2$.\n3. $h_1 = \\frac{2\\cdot 48}{10} = 9,6\\text{ cm}$.\n4. $\\frac{12-10}{10}\\cdot 100\\% = 20\\%$.",
+        rubric: [
+          { step: "Alusele tõmmatud kõrguse joonestamine ja arvutamine (8 cm)", pts: 3 },
+          { step: "Kolmnurga pindala arvutamine (48 cm²)", pts: 1 },
+          { step: "Haarale tõmmatud kõrguse joonestamine ja arvutamine (9,6 cm)", pts: 2 },
+          { step: "Protsendi arvutamine (20%)", pts: 2 }
+        ]
+      },
+      {
+        id: "2025-4", year: 2025, number: 4, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "On antud ruutfunktsioon $y = 0,5x^2 - 2x - 6$ ja lineaarfunktsioon $y = x - 6$.\n1. Arvuta ruutfunktsiooni nullkohad.\n2. Arvuta ruutfunktsiooni haripunkti koordinaadid.\n3. Leia lineaarfunktsiooni ja $x$-telje lõikepunkt.\n4. Joonesta mõlemad graafikud.",
+        solution: "1. $0,5x^2 - 2x - 6 = 0 \\implies x_1 = -2, x_2 = 6$.\n2. $x_h = 2, y_h = -8 \\implies H(2; -8)$.\n3. $y=0 \\implies x=6 \\implies L(6; 0)$.",
+        rubric: [
+          { step: "Ruutfunktsiooni nullkohtade leidmine (-2 ja 6)", pts: 2 },
+          { step: "Haripunkti koordinaatide leidmine H(2; -8)", pts: 2 },
+          { step: "Lineaarfunktsiooni lõikepunkt x-teljega (6; 0)", pts: 1 },
+          { step: "Sirge (1 p) ja parabooli (2 p) joonestamine", pts: 3 }
+        ]
+      },
+      {
+        id: "2025-5", year: 2025, number: 5, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Kui esimest arvu vähendada 15 võrra ja teist 5 korda, siis on summa 16. Kui esimest suurendada 4 võrra ja teist 2 korda, siis on uus esimene arv 20 võrra väiksem kui uus teine arv. Leia esialgsed arvud.",
+        solution: "$\\begin{cases} x - 15 + \\frac{y}{5} = 16 \\\\ x + 4 = 2y - 20 \\end{cases} \\implies x = 26, y = 25$.",
+        rubric: [
+          { step: "Tundmatute kirjeldamine ja võrrandisüsteemi koostamine", pts: 3 },
+          { step: "Võrrandisüsteemi lahendamine ja sõnaline vastus (26 ja 25)", pts: 5 }
+        ]
+      },
+      {
+        id: "2025-6", year: 2025, number: 6, points: 10, isOptional: true,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "1. Jaan sõitis 20 min kiirusega $36\\text{ km/h}$. Mitu km ta läbis?\n2. Juhan jooksis 42 km ajaga 4 h 40 min. Leia kiirus.\n3. Linnade A ja B vahe on 327 km. Esimesel teeosal oli kiirus $8\\text{ km/h}$ suurem kui teisel. Suurema kiirusega sõideti 1,5 h ja väiksemaga 2 h 15 min. Kas Tiina vastus $92\\text{ km/h}$ on õige?",
+        solution: "1. $\\frac{1}{3}\\cdot 36 = 12\\text{ km}$.\n2. $42 : \\frac{14}{3} = 9\\text{ km/h}$.\n3. $1,5\\cdot 92 + 2,25\\cdot (92-8) = 138 + 189 = 327\\text{ km}$. Jah, Tiina vastus on õige.",
+        rubric: [
+          { step: "1. alaülesanne: aja teisendamine ja teepikkus (12 km)", pts: 2 },
+          { step: "2. alaülesanne: aja teisendamine ja kiirus (9 km/h)", pts: 2 },
+          { step: "3. alaülesanne: kontroll/võrrand ja järeldus (Jah, õige)", pts: 6 }
+        ]
+      },
+      {
+        id: "2025-7", year: 2025, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Mesilasvahast küünal on korrapärane nelinurkne püramiid. Põhja ümbermõõt on $60\\text{ cm}$, põhitahu ja külgtahu vaheline nurk $60^\\circ$.\n1. Arvuta küünla ruumala.\n2. Kui palju kaalub küünal ($1\\text{ cm}^3 = 0,96\\text{ g}$)?\n3. Mitu küünalt saab valmistada ühest tonnist mesilasvahast?",
+        solution: "1. $a = 15\\text{ cm}, S_p = 225\\text{ cm}^2$. $H = 7,5\\cdot\\tan 60^\\circ \\approx 13\\text{ cm}$. $V = \\frac{1}{3}\\cdot 225\\cdot 13 \\approx 975\\text{ cm}^3$.\n2. $975\\cdot 0,96 \\approx 936\\text{ g}$.\n3. $1000 : 0,936 \\approx 1068$ küünalt.",
+        rubric: [
+          { step: "Põhiserva, põhja pindala, kõrguse ja ruumala arvutamine (~975 cm³)", pts: 6 },
+          { step: "Küünla massi arvutamine (~936 g)", pts: 1 },
+          { step: "Ühikute teisendamine ja küünalde arvu leidmine täisarvuna (1068)", pts: 3 }
+        ]
+      },
+
+      // 2024
+      {
+        id: "2024-1", year: 2024, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "On antud avaldis $(5-2x)(2x+5) + (2x-13)^2 + 10$.\n1. Lihtsusta avaldis.\n2. Leia $x$, mille korral avaldise väärtus on $2024$.",
+        solution: "1. $25 - 4x^2 + 4x^2 - 52x + 169 + 10 = 204 - 52x$.\n2. $204 - 52x = 2024 \\implies -52x = 1820 \\implies x = -35$.",
+        rubric: [
+          { step: "Abivalemite rakendamine ja sarnaste liikmete koondamine (204 - 52x)", pts: 5 },
+          { step: "Võrrandi koostamine ja lahendamine (x = -35)", pts: 3 }
+        ]
+      },
+      {
+        id: "2024-2", year: 2024, number: 2, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "1. Lahenda võrrand $4x^2 + 8x - 21 = 0$.\n2. Ruutfunktsiooni $y = 4x^2 + 8x - 21$ jaoks leia nullkohad, haripunkt ja $y$-telje lõikepunkt.\n3. Millise funktsiooni ($y=\\frac{x}{4}, y=4x, y=\\frac{4}{x}, y=4x^2$) graafik on hüperbool?",
+        solution: "1. $x_1 = -3,5; x_2 = 1,5$.\n2. Nullkohad $-3,5$ ja $1,5$; haripunkt $H(-1; -25)$; $y$-telje lõikepunkt $(0; -21)$.\n3. $y = \\frac{4}{x}$.",
+        rubric: [
+          { step: "Ruutvõrrandi lahendamine", pts: 3 },
+          { step: "Nullkohtade, haripunkti ja y-telje lõikepunkti leidmine", pts: 4 },
+          { step: "Hüperbooli valemi äratundmine (y = 4/x)", pts: 1 }
+        ]
+      },
+      {
+        id: "2024-3", year: 2024, number: 3, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Leia kaks täisarvu, mille summa on $4$ korda suurem väiksemast arvust ja mille korral $\\frac{3}{5}$ väiksemast arvust on $60$ võrra väiksem suuremast arvust.",
+        solution: "$x + y = 4x \\implies y = 3x$.\n$0,6x = 3x - 60 \\implies 2,4x = 60 \\implies x = 25, y = 75$.",
+        rubric: [
+          { step: "Muutujate kirjeldamine ja võrrandisüsteemi koostamine", pts: 4 },
+          { step: "Lahendamine (25 ja 75) ja sõnaline vastus", pts: 4 }
+        ]
+      },
+      {
+        id: "2024-4", year: 2024, number: 4, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Koolis oli 30 õpilast (40% poisid, 60% tüdrukud). 1. septembril puudus 2 õde. Õppeaasta jooksul lisandus 1. klassi 2 poissi ja 2. klassi 1 tüdruk.\n1. Mitu poissi ja tüdrukut oli alguses?\n2. Mitme % võrra oli aktusel osalenud poisse vähem kui tüdrukuid?\n3. Täienda tulpdiagrammi (1. kl 3→5, 2. kl 4→5).\n4. Leia tõenäosus, et lõpuaktusel valitakse poiss.",
+        solution: "1. $12$ poissi ja $18$ tüdrukut.\n2. Aktusel $12$ poissi ja $16$ tüdrukut. $\\frac{16-12}{16}\\cdot 100\\% = 25\\%$.\n3. 1. klass: 5, 2. klass: 5.\n4. Kokku $33$ õpilast, poisse $14$. $P = \\frac{14}{33}$.",
+        rubric: [
+          { step: "Poiste ja tüdrukute arvu leidmine alguses (12 ja 18)", pts: 2 },
+          { step: "Protsendi arvutamine aktusel osalejate põhjal (25%)", pts: 3 },
+          { step: "Tulpdiagrammi täiendamine", pts: 1 },
+          { step: "Tõenäosuse arvutamine (14/33)", pts: 2 }
+        ]
+      },
+      {
+        id: "2024-5", year: 2024, number: 5, points: 8, isOptional: false,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Keha koosneb püstprismast (kõrgus $CF=8\\text{ cm}$, põhi täisnurkne kolmnurk $AC=10,9\\text{ cm}, BC=6\\text{ cm}$) ja poolest silindrist (diameeter $BC=6\\text{ cm}$). Arvuta keha ruumala.",
+        solution: "$AB = \\sqrt{10,9^2 - 6^2} = 9,1\\text{ cm}$.\n$V_{\\text{prisma}} = \\frac{9,1\\cdot 6}{2}\\cdot 8 = 218,4\\text{ cm}^3$.\n$V_{\\text{poolsilinder}} = \\frac{\\pi\\cdot 3^2}{2}\\cdot 8 \\approx 113,1\\text{ cm}^3$.\n$V \\approx 331,5\\text{ cm}^3$.",
+        rubric: [
+          { step: "Kaateti AB (9,1 cm), põhja pindala ja prisma ruumala (218,4 cm³) arvutamine", pts: 4 },
+          { step: "Poolringi raadiuse (3 cm), pindala ja poolsilindri ruumala (~113,1 cm³) arvutamine", pts: 3 },
+          { step: "Koguruumala arvutamine (~331,5 cm³)", pts: 1 }
+        ]
+      },
+      {
+        id: "2024-6", year: 2024, number: 6, points: 10, isOptional: true,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "On antud $A = \\left(\\frac{7y+3x}{6x} + \\frac{8x-3y}{6y}\\right) : \\frac{7y^2+8x^2}{12x^2y}$ ja $B = \\frac{x^2+2x+1}{x^2+x}$.\n1. Lihtsusta $A$ ja $B$.\n2. Leia $A \\cdot B$ ja lihtsusta.",
+        solution: "1. $A = \\frac{7y^2+8x^2}{6xy} \\cdot \\frac{12x^2y}{7y^2+8x^2} = 2x$.\n   $B = \\frac{(x+1)^2}{x(x+1)} = \\frac{x+1}{x}$.\n2. $A\\cdot B = 2x \\cdot \\frac{x+1}{x} = 2(x+1) = 2x+2$.",
+        rubric: [
+          { step: "Avaldise A lihtsustamine (2x)", pts: 5 },
+          { step: "Avaldise B lihtsustamine ((x+1)/x)", pts: 3 },
+          { step: "Korrutise A·B moodustamine ja taandamine (2x+2)", pts: 2 }
+        ]
+      },
+      {
+        id: "2024-7", year: 2024, number: 7, points: 10, isOptional: true,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Täisnurkses kolmnurgas $ABC$ on kõrgus $CH=9\\text{ cm}$, $BH=5,6\\text{ cm}$, mediaan $CD$ ja kesklõik $DE$. Arvuta $CB$, $DE$, ümbermõõtude suhe, sarnasustunnus ja $AB$.",
+        solution: "$CB = \\sqrt{9^2 + 5,6^2} = 10,6\\text{ cm}$, $DE = 5,3\\text{ cm}$. Ümbermõõtude suhe on $2$ korda. Kolmnurgad $ABC$ ja $CBH$ on sarnased NN-tunnuse põhjal. $\\frac{AB}{CB} = \\frac{CB}{BH} \\implies AB \\approx 20,1\\text{ cm}$.",
+        rubric: [
+          { step: "Joonise täiendamine (kõrgus, mediaan, kesklõik)", pts: 3 },
+          { step: "CB (10,6 cm) ja DE (5,3 cm) leidmine", pts: 3 },
+          { step: "Ümbermõõtude suhe (2 korda) ja NN-tunnus", pts: 2 },
+          { step: "Külje AB pikkuse arvutamine võrde abil (~20,1 cm)", pts: 2 }
+        ]
+      },
+
+      // 2023
+      {
+        id: "2023-1", year: 2023, number: 1, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "2021. aastal toodeti Eestis 128 filmi: 25 täispikka (14 mängu-, 11 dokfilmi) ja 103 lühifilmi (46 dok-, 45 mängu-, 12 animafilmi). Täispikki filme 2017–2021: 22, 34, 30, 24, 25.\n1. Mitu % 2021. a filmidest olid täispikad?\n2. Mitme % võrra toodeti täispikki dokfilme vähem kui lühidokfilme?\n3. Keskmine täispikkade filmide arv aastas (2017–2021)?\n4. Tõenäosus, et juhuslikult valitud 2021. a film on animafilm?",
+        solution: "1. $\\frac{25}{128}\\cdot 100\\% \\approx 19,5\\%$.\n2. $\\frac{46-11}{46}\\cdot 100\\% \\approx 76,1\\%$.\n3. $\\frac{22+34+30+24+25}{5} = 27$.\n4. $P = \\frac{12}{128} = \\frac{3}{32}$.",
+        rubric: [
+          { step: "1. protsentarvutus (19,5%)", pts: 2 },
+          { step: "2. muutumise protsent (76,1%)", pts: 2 },
+          { step: "3. aritmeetiline keskmine (27)", pts: 2 },
+          { step: "4. tõenäosus (3/32)", pts: 2 }
+        ]
+      },
+      {
+        id: "2023-2", year: 2023, number: 2, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "1. Lihtsusta $\\frac{15x+15y}{5x}\\cdot\\frac{x^2-y^2}{(x+y)^2}$ ja arvuta väärtus, kui $x=-4,5, y=1,5$.\n2. Kui $a=4$, leia $c$, mille korral $\\frac{3a-3c}{a}=0,6$.",
+        solution: "1. $\\frac{15(x+y)}{5x}\\cdot\\frac{(x-y)(x+y)}{(x+y)^2} = \\frac{3(x-y)}{x}$. Väärtus: $\\frac{3(-6)}{-4,5} = 4$.\n2. $\\frac{12-3c}{4} = 0,6 \\implies 12-3c=2,4 \\implies c=3,2$.",
+        rubric: [
+          { step: "Avaldise lihtsustamine", pts: 4 },
+          { step: "Väärtuse arvutamine (4)", pts: 2 },
+          { step: "Parameetri c leidmine (3,2)", pts: 2 }
+        ]
+      },
+      {
+        id: "2023-3", year: 2023, number: 3, points: 8, isOptional: false,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Ristkülik külgedega $13\\text{ cm}$ ja $10\\text{ cm}$ pöörleb ümber pikema külje. Leia tekkiva silindri kõrgus, raadius, külgpindala täpne väärtus ja ruumala kümneliste täpsusega.",
+        solution: "$H = 13\\text{ cm}, r = 10\\text{ cm}$.\n$S_k = 2\\pi r H = 260\\pi\\text{ cm}^2$.\n$V = \\pi r^2 H = 1300\\pi \\approx 4080\\text{ cm}^3$.",
+        rubric: [
+          { step: "Kõrguse ja raadiuse märkimine joonisele", pts: 2 },
+          { step: "Külgpindala täpne väärtus (260π cm²)", pts: 3 },
+          { step: "Ruumala arvutamine ja ümardamine (4080 cm³)", pts: 3 }
+        ]
+      },
+      {
+        id: "2023-4", year: 2023, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "5 punast ja 3 valget roosi maksavad 33,90 €. 2 punast ja 4 valget roosi maksavad 27 €. Madli ostis 3 punast ja 3 valget roosi ning maksis 30 €. Mitu eurot sai ta tagasi?",
+        solution: "$\\begin{cases} 5p+3v=33,9 \\\\ 2p+4v=27 \\end{cases} \\implies p=3,9\\text{ €}, v=4,8\\text{ €}$.\n$3(3,9+4,8) = 26,1\\text{ €}$. Tagasi: $30 - 26,1 = 3,9\\text{ €}$.",
+        rubric: [
+          { step: "Võrrandisüsteemi koostamine ja lahendamine (või aritmeetiline lahendus)", pts: 6 },
+          { step: "Ostu maksumus (26,1 €) ja tagasisaadud raha (3,9 €)", pts: 2 }
+        ]
+      },
+      {
+        id: "2023-5", year: 2023, number: 5, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Joonisel on sirged $y=x+1$ ja $y=-x+7$. On antud ka ruutfunktsioon $y=-x^2+3x+4$. Arvuta nullkohad, haripunkt ja kontrolli, millised graafikud läbivad punkti $A(3; 4)$.",
+        solution: "Nullkohad: $-1$ ja $4$; haripunkt $(1,5; 6,25)$. Kõik kolm graafikut läbivad punkti $A(3; 4)$.",
+        rubric: [
+          { step: "Sirgete valemite lisamine joonisele", pts: 1 },
+          { step: "Nullkohtade ja haripunkti arvutamine", pts: 4 },
+          { step: "Parabooli joonestamine", pts: 2 },
+          { step: "Järeldus punkti A(3; 4) kohta", pts: 1 }
+        ]
+      },
+      {
+        id: "2023-6", year: 2023, number: 6, points: 10, isOptional: true,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Liisa treening kestis 1,5 h. Soojenduseks jooksis ta 1,8 km kiirusega $2\\text{ m/s}$, jõutrenn kestis 4 korda kauem kui venitus.\n1. Leia iga osa kestus minutites.\n2. Annika alustas 3 min hiljem ja lõpetas samal ajal. Leia Annika kiirus.\n3. Kui pikk peaks olema soojendusjooks, et aeg oleks $\\frac{1}{3}$ võrra lühem?",
+        solution: "1. Soojendus: $1800:2=900\\text{ s}=15\\text{ min}$. Venitus: $15\\text{ min}$, jõutrenn: $60\\text{ min}$.\n2. $1800:720 = 2,5\\text{ m/s}$ ($9\\text{ km/h}$).\n3. $1,8 \\cdot \\frac{2}{3} = 1,2\\text{ km}$.",
+        rubric: [
+          { step: "Kõigi kolme treeninguosa kestused (15, 60, 15 min)", pts: 6 },
+          { step: "Annika kiiruse leidmine (9 km/h ehk 2,5 m/s)", pts: 2 },
+          { step: "Uue teepikkuse leidmine (1,2 km)", pts: 2 }
+        ]
+      },
+      {
+        id: "2023-7", year: 2023, number: 7, points: 10, isOptional: true,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Rombi diagonaalid on $10\\text{ cm}$ ja $24\\text{ cm}$. Täisnurkse kolmnurga teravnurk on $23^\\circ$ ja selle vastaskaatet $1,2\\text{ dm}$.\n1. Arvuta rombi ümbermõõt ja pindala.\n2. Arvuta kolmnurga pindala.\n3. Kumb pindala on suurem?",
+        solution: "1. Rombi külg $a = \\sqrt{5^2 + 12^2} = 13\\text{ cm}$, $P = 52\\text{ cm}$, $S = 120\\text{ cm}^2$.\n2. Teine kaatet $\\frac{1,2}{\\tan 23^\\circ} \\approx 2,8\\text{ dm}$, $S \\approx 1,7\\text{ dm}^2 = 170\\text{ cm}^2$.\n3. Kolmnurga pindala on suurem.",
+        rubric: [
+          { step: "Rombi külje (13 cm) leidmine Pythagorase teoreemiga", pts: 3 },
+          { step: "Rombi ümbermõõt (52 cm) ja pindala (120 cm²)", pts: 2 },
+          { step: "Trigonomeetria ja kolmnurga pindala (~1,7 dm²)", pts: 4 },
+          { step: "Õige võrdlus ja järeldus", pts: 1 }
+        ]
+      },
+
+      // 2022
+      {
+        id: "2022-1", year: 2022, number: 1, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Ristküliku $ABCD$ lähisküljed on $AB=240\\text{ mm}$ ja $AD=1\\text{ dm}$. Leia diagonaali pikkus sentimeetrites, ristküliku pindala ja diagonaaliga diameetrina joonestatud ringjoone pikkus.",
+        solution: "$AB=24\\text{ cm}, AD=10\\text{ cm}$. Diagonaal $d = \\sqrt{24^2+10^2} = 26\\text{ cm}$. $S = 240\\text{ cm}^2$. Ringjoone pikkus $C = 26\\pi \\approx 81,7\\text{ cm}$.",
+        rubric: [
+          { step: "Tippude tähistamine, diagonaali ja ringjoone joonestamine", pts: 3 },
+          { step: "Ühikute teisendamine ja diagonaali pikkus (26 cm)", pts: 3 },
+          { step: "Pindala (240 cm²) ja ringjoone pikkus (26π cm)", pts: 2 }
+        ]
+      },
+      {
+        id: "2022-2", year: 2022, number: 2, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "On antud funktsioon $y = x^2 - 2x - 3$. Leia $x$-telje lõikepunktid, haripunkt, joonesta graafik ja kontrolli, kas $M(-15; 252)$ asub graafikul.",
+        solution: "Lõikepunktid $(-1; 0)$ ja $(3; 0)$, haripunkt $(1; -4)$. $(-15)^2 - 2(-15) - 3 = 225 + 30 - 3 = 252$, jah, punkt $M$ asub graafikul.",
+        rubric: [
+          { step: "x-telje lõikepunktide leidmine", pts: 3 },
+          { step: "Haripunkti leidmine (1; -4)", pts: 2 },
+          { step: "Graafiku joonestamine", pts: 2 },
+          { step: "Punkti M kontroll ja põhjendus", pts: 1 }
+        ]
+      },
+      {
+        id: "2022-3", year: 2022, number: 3, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "1. Lihtsusta $a(a-3) - (a-8)^2$ ja arvuta väärtus, kui $a = \\sqrt{\\frac{25}{144+25}}$.\n2. Taanda murd $\\frac{4a^3-9a}{(3a-2)(3+2a)}$.",
+        solution: "1. $a^2 - 3a - a^2 + 16a - 64 = 13a - 64$. $a = \\frac{5}{13} \\implies 13\\cdot\\frac{5}{13} - 64 = -59$.\n2. $\\frac{a(2a-3)(2a+3)}{(3a-2)(3+2a)} = \\frac{a(2a-3)}{3a-2}$.",
+        rubric: [
+          { step: "Avaldise lihtsustamine (13a - 64)", pts: 3 },
+          { step: "Suuruse a (5/13) ja avaldise väärtuse (-59) leidmine", pts: 2 },
+          { step: "Murru tegurdamine ja taandamine", pts: 3 }
+        ]
+      },
+      {
+        id: "2022-4", year: 2022, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Julius ostis 2 õuna ja 4 virsikut (2,40 €). Maia ostis 4 õuna ja 1 virsiku (1,65 €).\n1. Leia õuna ja virsiku hind.\n2. Reklaam: 3 õuna ja 3 virsikut hinnaga 1,80 €. Mitu % on soodustus?",
+        solution: "1. $\\begin{cases} 2õ+4v=2,40 \\\\ 4õ+v=1,65 \\end{cases} \\implies õ = 0,30\\text{ €}, v = 0,45\\text{ €}$.\n2. Tavahind $3(0,30+0,45) = 2,25\\text{ €}$. Soodustus: $\\frac{2,25-1,80}{2,25}\\cdot 100\\% = 20\\%$.",
+        rubric: [
+          { step: "Võrrandisüsteemi koostamine ja lahendamine (30 s ja 45 s)", pts: 5 },
+          { step: "Terviku leidmine ja protsentarvutus (20%)", pts: 3 }
+        ]
+      },
+      {
+        id: "2022-5", year: 2022, number: 5, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Antud on 7 Reketi ja 7 Nublu laulu pikkused (Nublu: 3:17, 3:02, 3:19, 4:00, 2:52, 3:59, 3:40).\n1. Arvuta Nublu laulude keskmine pikkus.\n2. Mitu % kõigist 14 laulust on pikemad kui 210 s?\n3. Tõenäosus, et lugu on vahemikus (3 min; 4 min)?",
+        solution: "1. Keskmine: $207\\text{ s} = 3\\text{ min } 27\\text{ s}$.\n2. Üle 210 s on $4$ laulu: $\\frac{4}{14}\\cdot 100\\% \\approx 29\\%$.\n3. $P = \\frac{11}{14}$.",
+        rubric: [
+          { step: "Nublu keskmise pikkuse leidmine (3 min 27 s)", pts: 3 },
+          { step: "Protsentarvutus (29%)", pts: 3 },
+          { step: "Tõenäosuse arvutamine (11/14)", pts: 2 }
+        ]
+      },
+      {
+        id: "2022-6", year: 2022, number: 6, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Risttahukakujulise liivakasti mõõdud on $2,5\\text{ m} \\times 2,0\\text{ m} \\times 30\\text{ cm}$. Liivaga on täidetud $\\frac{5}{6}$ kõrgusest. Kas see liiv mahub uude korrapärase kuusnurga kujulise põhjaga kasti (kõrgus $30\\text{ cm}$, põhiserv $1,4\\text{ m}$)?",
+        solution: "Liiva ruumala: $2,5\\cdot 2,0\\cdot 0,25 = 1,25\\text{ m}^3$.\nUue kasti põhja pindala: $6\\cdot\\frac{1,4^2\\sqrt{3}}{4} \\approx 5,09\\text{ m}^2$. Ruumala: $5,09\\cdot 0,30 \\approx 1,53\\text{ m}^3$. Jah, mahub.",
+        rubric: [
+          { step: "Liiva ruumala arvutamine (1,25 m³)", pts: 4 },
+          { step: "Korrapärase kuusnurga pindala leidmine (~5,1 m²)", pts: 4 },
+          { step: "Uue kasti ruumala (~1,53 m³) ja järeldus", pts: 2 }
+        ]
+      },
+      {
+        id: "2022-7", year: 2022, number: 7, points: 10, isOptional: true,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Maajal kulus jalutuskäigule 1,5 h. Jan sõitis 6 km pikema tee 5 km/h kiiremini ja jõudis kohale 10 min lühema ajaga. Arvuta Maaja kiirus ja tee pikkus.",
+        solution: "Maaja: $v$, tee $1,5v$. Jan: $(v+5)\\cdot\\frac{4}{3} = 1,5v + 6 \\implies v = 4\\text{ km/h}$. Tee pikkus: $6\\text{ km}$.",
+        rubric: [
+          { step: "Võrrandi koostamine ja ühikute teisendamine", pts: 4 },
+          { step: "Võrrandi lahendamine", pts: 4 },
+          { step: "Sisuline kontroll ja vastus (4 km/h ja 6 km)", pts: 2 }
+        ]
+      },
+
+      // 2021
+      {
+        id: "2021-1", year: 2021, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "1. Lihtsusta $A = \\frac{a^2-b^2}{2a^2}\\cdot\\frac{a}{3ab+3b^2}$ ja $B = \\frac{0,5(ab^3)^2}{3a^3b^6}$.\n2. Leia $A + B$.",
+        solution: "1. $A = \\frac{a-b}{6ab}$, $B = \\frac{1}{6a}$.\n2. $A + B = \\frac{a-b+b}{6ab} = \\frac{1}{6b}$.",
+        rubric: [
+          { step: "Avaldise A lihtsustamine", pts: 3 },
+          { step: "Avaldise B lihtsustamine", pts: 2 },
+          { step: "Summa A + B leidmine (1/(6b))", pts: 3 }
+        ]
+      },
+      {
+        id: "2021-2", year: 2021, number: 2, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Korteri müügihind on 56 000 €. Variant A: 10 000 € kohe + 10 a igakuine makse 450 €. Variant B: 15 a igakuiste võrdsete maksetena kokku 72 000 €.\n1. Kumma pere valis?\n2. Variandi B kuumakse?\n3. Mitu % on müügihind variandi A lõpphinnast?\n4. Mitme % võrra on B kallim kui A?",
+        solution: "1. Variant A: $10000 + 120\\cdot 450 = 64000\\text{ €}$ (valiti A, 8000 € odavam).\n2. $72000 : 180 = 400\\text{ €}$.\n3. $\\frac{56000}{64000}\\cdot 100\\% = 87,5\\%$.\n4. $\\frac{8000}{64000}\\cdot 100\\% = 12,5\\%$.",
+        rubric: [
+          { step: "Variandi A lõpphind ja valiku põhjendus", pts: 2 },
+          { step: "Variandi B igakuine makse (400 €)", pts: 2 },
+          { step: "Müügihinna osakaal variandis A (87,5%)", pts: 2 },
+          { step: "Protsendiline erinevus (12,5%)", pts: 2 }
+        ]
+      },
+      {
+        id: "2021-3", year: 2021, number: 3, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Kohviku põrand koosneb täisnurksest trapetsist (alused $9\\text{ m}, 13,5\\text{ m}$, lühem haar $6\\text{ m}$) ja poolringist (diameeter $6\\text{ m}$). Leia ümbermõõt (1 m täpsusega) ja pindala ($1\\text{ m}^2$ täpsusega).",
+        solution: "Poolring: $r=3\\text{ m}$, kaar $3\\pi\\approx 9,42\\text{ m}$, $S\\approx 14,14\\text{ m}^2$.\nTrapets: pikem haar $\\sqrt{4,5^2+6^2}=7,5\\text{ m}$, $S=67,5\\text{ m}^2$.\nKokku: $P\\approx 39\\text{ m}$, $S\\approx 82\\text{ m}^2$.",
+        rubric: [
+          { step: "Poolringiga seotud operatsioonid", pts: 3 },
+          { step: "Trapetsiga seotud operatsioonid", pts: 3 },
+          { step: "Kogüümbermõõt (~39 m) ja pindala (~82 m²)", pts: 2 }
+        ]
+      },
+      {
+        id: "2021-4", year: 2021, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Sinine pall 35 senti, valge 30 senti. Kalev ostis 35 sinist ja 35 valget. Malle ostis 20 palli ja maksis 6,25 €.\n1. Palju maksis Kalev?\n2. Mitu sinist ja valget ostis Malle?\n3. Tõenäosus, et segatud karbist esimene pall on sinine?",
+        solution: "1. $35(0,35+0,30) = 22,75\\text{ €}$.\n2. $0,35s + 0,30(20-s) = 6,25 \\implies s=5$ sinist, $15$ valget.\n3. $P = \\frac{40}{90} = \\frac{4}{9}$.",
+        rubric: [
+          { step: "Kalevi ostusumma (22,75 €)", pts: 2 },
+          { step: "Malle siniste ja valgete pallide leidmine (5 ja 15)", pts: 4 },
+          { step: "Tõenäosus (4/9)", pts: 2 }
+        ]
+      },
+      {
+        id: "2021-5", year: 2021, number: 5, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "1. Lahenda $(2x+1)^2 = 7x + 2$.\n2. Lahenda $\\begin{cases} 2x+1=y-3 \\\\ \\frac{1}{3}x+2=\\frac{1}{5}y-3 \\end{cases}$.",
+        solution: "1. $4x^2 - 3x - 1 = 0 \\implies x_1 = -0,25, x_2 = 1$.\n2. $x = 63, y = 130$.",
+        rubric: [
+          { step: "Ruutvõrrandi lahendamine (-0,25 ja 1)", pts: 4 },
+          { step: "Võrrandisüsteemi lahendamine (63; 130)", pts: 4 }
+        ]
+      },
+      {
+        id: "2021-6", year: 2021, number: 6, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Sirge $y=3-x$ lõikab telgi punktides $A$ ja $B$. Ruutfunktsiooni $y=x^2-4x+3$ haripunkt on $H$. Joonesta graafikud ja arvuta kolmnurga $ABH$ pindala.",
+        solution: "$A(3; 0), B(0; 3)$. Nullkohad $1$ ja $3$, haripunkt $H(2; -1)$. $S_{ABH} = 3$ pindalaühikut.",
+        rubric: [
+          { step: "Sirge joonestamine ja punktid A, B", pts: 2 },
+          { step: "Nullkohad, haripunkt H ja parabooli joonestamine", pts: 5 },
+          { step: "Kolmnurga ABH viirutamine ja pindala (3)", pts: 3 }
+        ]
+      },
+      {
+        id: "2021-7", year: 2021, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Kuup ja risttahukas on võrdse ruumalaga. Kuubi serv on $a$. Risttahuka põhiservad on $2a$ ja $a-2$ ning põhja pindala on kuubi omast $21\\text{ cm}^2$ suurem. Leia $a$, põhiservad ja risttahuka kõrgus.",
+        solution: "$2a(a-2) - a^2 = 21 \\implies a^2 - 4a - 21 = 0 \\implies a = 7\\text{ cm}$. Põhiservad $14\\text{ cm}$ ja $5\\text{ cm}$. Kõrgus $h = \\frac{7^3}{14\\cdot 5} = 4,9\\text{ cm}$.",
+        rubric: [
+          { step: "Põhiservade avaldamine ja võrrandi lahendamine (a = 7 cm)", pts: 7 },
+          { step: "Ruumalade kaudu kõrguse leidmine (4,9 cm)", pts: 3 }
+        ]
+      },
+
+      // 2019
+      {
+        id: "2019-1", year: 2019, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Lihtsusta $\\left(\\frac{2}{x-x^2} + \\frac{1}{1-x}\\right) : \\frac{4-x^2}{x-1}$ ja arvuta väärtus, kui $x=3$.",
+        solution: "$\\frac{2+x}{x(1-x)} \\cdot \\frac{x-1}{(2-x)(2+x)} = -\\frac{1}{x(2-x)} = \\frac{1}{x(x-2)}$. Kui $x=3$, siis $\\frac{1}{3}$.",
+        rubric: [
+          { step: "Tegurdamine, ühine nimetaja, jagamine ja taandamine", pts: 7 },
+          { step: "Väärtuse arvutamine (1/3)", pts: 1 }
+        ]
+      },
+      {
+        id: "2019-2", year: 2019, number: 2, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Lahenda: 1) $(2x+1)^2 - 4x(x-1) = -15$; 2) $\\frac{(y-2)^2}{3} = 2y - 4$.",
+        solution: "1) $8x + 1 = -15 \\implies x = -2$.\n2) $y^2 - 10y + 16 = 0 \\implies y_1 = 8, y_2 = 2$.",
+        rubric: [
+          { step: "1. võrrandi lahendamine (x = -2)", pts: 3 },
+          { step: "2. võrrandi teisendamine ja lahendamine (y1 = 8, y2 = 2)", pts: 5 }
+        ]
+      },
+      {
+        id: "2019-3", year: 2019, number: 3, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Täisterasepik: $500\\text{ g} / 20$ viilu. Täisteranisujahu $54\\%$, idandatud nisuterad $8\\%$, rukkiterad $8\\%$, päevalilleseemned $1\\%$, mesi $0,5\\%$. 100 g sisaldab $49\\text{ g}$ süsivesikuid ja $10\\text{ g}$ valke. Leia viilu kaal, nisujahu kogus, süsivesikute %, valkude kogus viilus, sepiku kaal ilma terade ja seemneteta ning sepikute arv 3 kg meest.",
+        solution: "1. $25\\text{ g}$; 2. $270\\text{ g}$; 3. $49\\%$; 4. $2,5\\text{ g}$; 5. $500\\cdot 0,83 = 415\\text{ g}$; 6. $3000 : 2,5 = 1200$ sepikut.",
+        rubric: [
+          { step: "Alapunktid 1–4 (à 1 punkt)", pts: 4 },
+          { step: "5. alapunkt (415 g)", pts: 2 },
+          { step: "6. alapunkt (1200 sepikut)", pts: 2 }
+        ]
+      },
+      {
+        id: "2019-4", year: 2019, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Kahel riiulil on kokku 86 šokolaaditahvlit (75 g, 1,35 €). Leia kogukaal kg, kogumaksumus, kilohind ning esialgne tahvlite arv riiulitel, kui 9 ümbertõstmisel jääb neid võrdselt.",
+        solution: "1. $6,45\\text{ kg}$; 2. $116,10\\text{ €}$; 3. $18\\text{ €/kg}$; 4. $43+9=52$ ja $43-9=34$.",
+        rubric: [
+          { step: "Alapunktid 1–3 (à 1 punkt)", pts: 3 },
+          { step: "4. võrrand/lahendus, kontroll ja vastus (52 ja 34)", pts: 5 }
+        ]
+      },
+      {
+        id: "2019-5", year: 2019, number: 5, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Plaanil mõõtkavaga $1:5000$ on täisnurkse kolmnurga kaatetid $4,5\\text{ cm}$ ja $6\\text{ cm}$. Leia kolmas külg plaanil, tee joonis ja arvuta ümbermõõt ning pindala tegelikkuses.",
+        solution: "Kolmas külg plaanil $7,5\\text{ cm}$. Tegelikud küljed $225\\text{ m}, 300\\text{ m}, 375\\text{ m}$. $P = 900\\text{ m}$, $S = 33\\,750\\text{ m}^2$.",
+        rubric: [
+          { step: "Kolmas külg (7,5 cm) ja joonis", pts: 2 },
+          { step: "Mõõtkava, ümbermõõt (900 m) ja pindala (33 750 m²)", pts: 6 }
+        ]
+      },
+      {
+        id: "2019-6", year: 2019, number: 6, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Joonisel on poolring läbimõõduga $AB$. Joonesta sirged $y=x+2$ ja $y=-x+4$, leia lõikepunkt $C$, kolmnurga $ABC$ pindala ja viirutamata osa pindala ning %.",
+        solution: "$C(1; 3)$. $S_{ABC} = 9$. Poolringi pindala $4,5\\pi \\approx 14,1$. Viirutamata osa $\\approx 5,1$ ($36,3\\%$).",
+        rubric: [
+          { step: "Punktide A, B märkimine, sirged ja lõikepunkt C", pts: 5 },
+          { step: "Kolmnurga ABC pindala (9)", pts: 2 },
+          { step: "Poolringi, viirutamata osa pindala ja protsent (36,3%)", pts: 3 }
+        ]
+      },
+      {
+        id: "2019-7", year: 2019, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Küünla alumine osa on silinder ($d=7\\text{ cm}, h=14\\text{ cm}$) ja ülemine osa koonus (nurk $45^\\circ$). Leia küünla mass ($0,9\\text{ g/cm}^3$) ja silindri külgpindala.",
+        solution: "Koonuse kõrgus $3,5\\text{ cm}$. $V \\approx 583,7\\text{ cm}^3$, mass $\\approx 525,3\\text{ g}$. $S_k \\approx 307,9\\text{ cm}^2$.",
+        rubric: [
+          { step: "Andmete joonisele kandmine ja koonuse kõrgus (3,5 cm)", pts: 2 },
+          { step: "Ruumalade ja massi arvutamine (~525,3 g)", pts: 6 },
+          { step: "Silindri külgpindala (~307,9 cm²)", pts: 2 }
+        ]
+      },
+
+      // 2018
+      {
+        id: "2018-1", year: 2018, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "1. Tegurda $2a-2$ ja $a^2-1$. 2. Lihtsusta $\\frac{a+1}{2a-2} - \\frac{a^2-2a-3}{2(a^2-1)}$.",
+        solution: "1. $2(a-1)$ ja $(a+1)(a-1)$. 2. $\\frac{(a+1)^2 - (a^2-2a-3)}{2(a^2-1)} = \\frac{4(a+1)}{2(a+1)(a-1)} = \\frac{2}{a-1}$.",
+        rubric: [
+          { step: "Tegurdamised", pts: 2 },
+          { step: "Ühine nimetaja, laiendamine, koondamine ja taandamine", pts: 6 }
+        ]
+      },
+      {
+        id: "2018-2", year: 2018, number: 2, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Lahenda: 1) $(2x-1)^2 = 2x(x-2) + 9$; 2) $\\frac{2x-5}{3} + \\frac{7}{6} = \\frac{x+3}{4}$. Kontrolli ruutvõrrandi lahendeid.",
+        solution: "1) $2x^2 = 8 \\implies x_1 = 2, x_2 = -2$. 2) $x = 3$.",
+        rubric: [
+          { step: "Ruutvõrrandi lahendamine (2 ja -2)", pts: 4 },
+          { step: "Lineaarvõrrandi lahendamine (x = 3)", pts: 2 },
+          { step: "Ruutvõrrandi lahendite kontroll", pts: 2 }
+        ]
+      },
+      {
+        id: "2018-3", year: 2018, number: 3, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "9. klassi küsitluses valis 'mõni muu' 14 õpilast (4%). Sõbralik 18%, julge 12%, rõõmus 16%, õnnelik ($72^\\circ$), ülejäänud õiglane. Leia vastajate arv, sõna 'rõõmus' valijad, 'õnnelik' %, 'õiglane' % ja tõenäosus 'sõbralik'.",
+        solution: "1. $350$; 2. $56$; 3. $20\\%$; 4. $30\\%$; 5. $\\frac{9}{50} = 0,18$.",
+        rubric: [
+          { step: "Vastajate arv (350) ja 'rõõmus' (56)", pts: 2 },
+          { step: "Sektorinurk 72° -> 20% ja diagramm", pts: 4 },
+          { step: "'Õiglane' (30%) ja tõenäosus (0,18)", pts: 2 }
+        ]
+      },
+      {
+        id: "2018-4", year: 2018, number: 4, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "On antud $y=-x^2+x+6$ ja $y=-3x+6$. Leia nullkohad, haripunkt, $y(4)$, joonesta graafikud ja leia lõikepunktid.",
+        solution: "Nullkohad $-2$ ja $3$, $H(0,5; 6,25)$, $y(4) = -6$. Lõikepunktid $(0; 6)$ ja $(4; -6)$.",
+        rubric: [
+          { step: "Nullkohad, haripunkt ja y(4)", pts: 4 },
+          { step: "Graafikute joonestamine ja lõikepunktid", pts: 4 }
+        ]
+      },
+      {
+        id: "2018-5", year: 2018, number: 5, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Täisnurkse trapetsi haarad on 41 m ja 40 m. Sellest tehti võrdhaarne trapets $ABED$ lühema alusega $BE=30\\text{ m}$. Leia pindala ja ümbermõõt.",
+        solution: "Aluste vahe $\\sqrt{41^2-40^2} = 9\\text{ m}$. Pikem alus $30+18 = 48\\text{ m}$. $S = 1560\\text{ m}^2$, $P = 160\\text{ m}$.",
+        rubric: [
+          { step: "Tippude tähistamine ja viirutamine", pts: 2 },
+          { step: "Pindala arvutamine (1560 m²)", pts: 4 },
+          { step: "Ümbermõõt (160 m)", pts: 2 }
+        ]
+      },
+      {
+        id: "2018-6", year: 2018, number: 6, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Cheopsi püramiidi külgtahu kõrgus on 187 m, põhiserv 232 m. Rakveres on 15 526 elanikku (90 l vett/päevas). Mitu aastat kulub püramiidi ruumala suuruse veekoguse tarbimiseks?",
+        solution: "$H = \\sqrt{187^2 - 116^2} \\approx 146,7\\text{ m}$. $V \\approx 2\\,631\\,000\\text{ m}^3$. Aastas kulub $\\approx 510\\,029\\text{ m}^3$. Vastus $\\approx 5,2$ aastat.",
+        rubric: [
+          { step: "Põhja pindala, kõrguse ja ruumala arvutamine", pts: 5 },
+          { step: "Veetarbimise teisendamine, aastad ja ümardamine (~5,2 a)", pts: 5 }
+        ]
+      },
+      {
+        id: "2018-7", year: 2018, number: 7, points: 10, isOptional: true,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Duširuumi põrand $21\\text{ dm} \\times 32\\text{ dm}$, dušinurk $1,2\\text{ m}$ ruut, uks $0,8\\text{ m}$. Plaadid $20\\times 60\\text{ cm}$ (9 tk pakis, 1,80 €/tk, -25%), liistud $157\\text{ cm}$ (7,48 €/tk). Leia pakkide ja liistude arv ning koguhind.",
+        solution: "5 pakki plaate ja 5 liistu. Koguhind $98,15\\text{ €}$.",
+        rubric: [
+          { step: "Plaatide ja liistude arvu leidmine (5 pakki, 5 liistu)", pts: 6 },
+          { step: "Allahindlus ja koguhind (98,15 €)", pts: 4 }
+        ]
+      },
+
+      // 2017
+      {
+        id: "2017-1", year: 2017, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Lihtsusta $(2x+3y)(2x-3y) + (4x+3y)^2 - 5x(5y-x)$ ja arvuta väärtus, kui $x=-4, y=10$.",
+        solution: "$25x^2 - xy$. Kui $x=-4, y=10$, siis $400 + 40 = 440$.",
+        rubric: [
+          { step: "Abivalemid, korrutamine ja koondamine", pts: 7 },
+          { step: "Väärtuse arvutamine (440)", pts: 1 }
+        ]
+      },
+      {
+        id: "2017-2", year: 2017, number: 2, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "1) Apelsinid 0,84 € (70% esialgsest); 2) ananassid 1,56 € (-25%); 3) viinamarjad 3,50 € → 2,59 €. Leia apelsinide alghind, ananasside soodushind, viinamarjade allahindluse % ja sääst 2 kg pealt.",
+        solution: "1. $1,20\\text{ €}$; 2. $1,17\\text{ €}$; 3. $26\\%$; 4. $1,82\\text{ €}$.",
+        rubric: [
+          { step: "Kõik 4 alapunkti (à 2 punkti)", pts: 8 }
+        ]
+      },
+      {
+        id: "2017-3", year: 2017, number: 3, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Lahenda: 1) $\\frac{2x+5}{7} - \\frac{x+2}{3} = \\frac{1}{42}$; 2) $2x^2 - 3x - 2 = 0$. Leia lahendite absoluutväärtuste summa.",
+        solution: "1) $x = 0,5$. 2) $x_1 = 2, x_2 = -0,5$. Summa: $|0,5|+|2|+|-0,5| = 3$.",
+        rubric: [
+          { step: "Lineaarvõrrandi lahendamine (0,5)", pts: 3 },
+          { step: "Ruutvõrrandi lahendamine (2 ja -0,5)", pts: 3 },
+          { step: "Absoluutväärtuste summa (3)", pts: 2 }
+        ]
+      },
+      {
+        id: "2017-4", year: 2017, number: 4, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Ristküliku $ABCD$ üks külg on teisest 7 dm pikem, $P=34\\text{ dm}$. Diagonaalil $AC$ on ruut $ACEF$. Leia $AC$, $S_{ABCD}$, $S_{ACEF}$ ja viirutatud kujundi $ADCEF$ pindala.",
+        solution: "Küljed $5$ ja $12\\text{ dm}$. $AC = 13\\text{ dm}$, $S_{ABCD} = 60\\text{ dm}^2$, $S_{ACEF} = 169\\text{ dm}^2$, $S_{ADCEF} = 169 - 30 = 139\\text{ dm}^2$.",
+        rubric: [
+          { step: "Külgede ja diagonaali AC leidmine (13 dm)", pts: 4 },
+          { step: "Pindalad: 60, 169 ja 139 dm²", pts: 4 }
+        ]
+      },
+      {
+        id: "2017-5", year: 2017, number: 5, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Kaardid: 0, 7, 0, 6, 2, 0, 1, 7. Leia tõenäosus saada: 1) arv 7; 2) algarv; 3) arv 3; 4) arv < 8. Täida sagedustabel ja sektordiagramm.",
+        solution: "1) $\\frac{1}{4}$; 2) $\\frac{3}{8}$; 3) $0$; 4) $1$. Sagedused: 0→3, 1→1, 2→1, 6→1, 7→2.",
+        rubric: [
+          { step: "Tõenäosused (1/4, 3/8, 0, 1)", pts: 5 },
+          { step: "Sagedustabel ja sektordiagramm", pts: 3 }
+        ]
+      },
+      {
+        id: "2017-6", year: 2017, number: 6, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Funktsiooni $y=-x^2-2$ haripunkt on $A$. Funktsiooni $y=-x^2-2x+3$ haripunkt on $C$ ja $x$-telje lõikepunktid $B$ ning $D$. Arvuta $B, C, D$, joonesta graafik ja leia nelinurga $ABCD$ pindala.",
+        solution: "$A(0; -2), B(1; 0), C(-1; 4), D(-3; 0)$. $S_{ABCD} = \\frac{4\\cdot 6}{2} = 12$ pindalaühikut.",
+        rubric: [
+          { step: "Punkt A ja punktide B, C, D arvutamine", pts: 5 },
+          { step: "Graafiku joonestamine ja nelinurga pindala (12)", pts: 5 }
+        ]
+      },
+      {
+        id: "2017-7", year: 2017, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Kaks risttahukakujulist mahlapakki: $5,7\\times 9,2\\times 19,5\\text{ cm}$ ja $0,60\\times 0,42\\times 0,80\\text{ dm}$. Leia mahud liitrites ja kontrolli, kas suuremale kulub 5× rohkem materjali.",
+        solution: "$V_{\\text{väike}} \\approx 0,2\\text{ l}$, $V_{\\text{suur}} \\approx 1,0\\text{ l}$. Ei kulu 5 korda rohkem (pindalade suhe on väiksem kui 5).",
+        rubric: [
+          { step: "Mahtude arvutamine liitrites ja ümardamine", pts: 6 },
+          { step: "Täispindalade võrdlus ja järeldus (Ei kulu)", pts: 4 }
+        ]
+      },
+
+      // 2016
+      {
+        id: "2016-1", year: 2016, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "1. Lihtsusta $\\frac{a}{a-b} - \\frac{b^2+a^2}{(a+b)(a-b)}$. 2. Korruta murruga $\\frac{a^2+2ab+b^2}{b^3}$. 3. Arvuta väärtus, kui $a=2, b=-3$.",
+        solution: "1. $\\frac{b}{a+b}$. 2. $\\frac{a+b}{b^2}$. 3. $-\\frac{1}{9}$.",
+        rubric: [
+          { step: "1. ja 2. osa lihtsustamine", pts: 7 },
+          { step: "Väärtuse arvutamine (-1/9)", pts: 1 }
+        ]
+      },
+      {
+        id: "2016-2", year: 2016, number: 2, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "On antud $y=(x+3)(x-1)$. Leia lõikepunktid telgedega, haripunkt, joonesta graafik ja kontrolli, kas $M(2; 5)$ asub graafikul.",
+        solution: "$(-3; 0), (1; 0), (0; -3), H(-1; -4)$. Jah, $M(2; 5)$ asub graafikul.",
+        rubric: [
+          { step: "Lõikepunktid telgedega ja haripunkt", pts: 5 },
+          { step: "Graafik ja punkti M kontroll", pts: 3 }
+        ]
+      },
+      {
+        id: "2016-3", year: 2016, number: 3, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Ruudu $ABCD$ ümbermõõt on 12 cm. Pikenda $AD$ 1 cm võrra punktini $E$. Nimetage nelinurk $ABCE$, leidke $BE$ ja kolmnurga $BDE$ pindala.",
+        solution: "Külg $3\\text{ cm}$. Täisnurkne trapets. $BE = \\sqrt{3^2+4^2} = 5\\text{ cm}$. $S_{BDE} = \\frac{1\\cdot 3}{2} = 1,5\\text{ cm}^2$.",
+        rubric: [
+          { step: "Külg, joonis, trapets, BE (5 cm) ja pindala (1,5 cm²)", pts: 8 }
+        ]
+      },
+      {
+        id: "2016-4", year: 2016, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "Mustasõstrapõõsaid oli 2× rohkem kui punasesõstrapõõsaid. Punaseid lisati 3, musti vähendati 9, nüüd kokku 57. Leia algne arv.",
+        solution: "$(x+3) + (2x-9) = 57 \\implies x = 21$ punase- ja $42$ mustasõstrapõõsast.",
+        rubric: [
+          { step: "Võrrandi koostamine, lahendamine ja kontroll (21 ja 42)", pts: 8 }
+        ]
+      },
+      {
+        id: "2016-5", year: 2016, number: 5, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "10 spetsialisti brutopalgad (€): 1495, 449, 918, 1075, 913, 616, 711, 952, 512, 1464. Leia suurim palgavahe, keskmine palk, kosmeetiku/maakleri % ja kas laenuspetsialisti +15% ületab 1096 €.",
+        solution: "1. $1046\\text{ €}$; 2. $910,5\\text{ €}$; 3. $55,8\\%$; 4. $913\\cdot 1,15 = 1049,95\\text{ €}$ — ei ületa.",
+        rubric: [
+          { step: "Suurim vahe (1046 €) ja keskmine (910,5 €)", pts: 3 },
+          { step: "Protsentarvutus (55,8%) ja palgatõusu võrdlus (Ei ületa)", pts: 5 }
+        ]
+      },
+      {
+        id: "2016-6", year: 2016, number: 6, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Kümblustünni väline läbimõõt $1,8\\text{ m}$, väliskõrgus $110\\text{ cm}$, seina paksus $50\\text{ mm}$, põhja paksus $40\\text{ mm}$. Leia väline külgpindala, vee kogus (80% mahust) ja veetase.",
+        solution: "$S_k \\approx 6,22\\text{ m}^2$. Vett $\\approx 1925\\text{ l}$, veetase $\\approx 85\\text{ cm}$.",
+        rubric: [
+          { step: "Telglõige, ühikud ja väline külgpindala (~6,22 m²)", pts: 4 },
+          { step: "Ruumala (~1925 l) ja veetase (~85 cm)", pts: 6 }
+        ]
+      },
+      {
+        id: "2016-7", year: 2016, number: 7, points: 10, isOptional: true,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Lahenda $\\begin{cases} \\frac{3x-2}{3} + \\frac{1-2y}{2} = 1\\frac{5}{6} \\\\ 2x = 1 - y \\end{cases}$ nii liitmisvõttega kui ka graafiliselt.",
+        solution: "Mõlema meetodiga saadakse $x = 1, y = -1$ ehk $(1; -1)$.",
+        rubric: [
+          { step: "Liitmisvõttega lahendamine", pts: 5 },
+          { step: "Graafiline lahendamine", pts: 5 }
+        ]
+      },
+
+      // 2015 (48 punkti)
+      {
+        id: "2015-1", year: 2015, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Lihtsusta $(3+2a)(2a-3) + b(b-a) - (b-2a)^2$ ja arvuta väärtus, kui $a=\\frac{1}{3}, b=-6$.",
+        solution: "$3ab - 9$. Kui $a=\\frac{1}{3}, b=-6$, siis $-15$.",
+        rubric: [
+          { step: "Avaldise lihtsustamine (3ab - 9)", pts: 7 },
+          { step: "Väärtuse arvutamine (-15)", pts: 1 }
+        ]
+      },
+      {
+        id: "2015-2", year: 2015, number: 2, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Lahenda $\\frac{x^2-x+2}{4} = \\frac{x+3}{5}$, kontrolli lahendeid ja leia pöördarvude korrutis.",
+        solution: "$5x^2 - 9x - 2 = 0 \\implies x_1 = -0,2, x_2 = 2$. Pöördarvude korrutis: $(-5)\\cdot\\frac{1}{2} = -2,5$.",
+        rubric: [
+          { step: "Teisendamine, lahendamine ja kontroll", pts: 6 },
+          { step: "Pöördarvude korrutis (-2,5)", pts: 2 }
+        ]
+      },
+      {
+        id: "2015-3", year: 2015, number: 3, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Kassinäitusel oli 47 kassi: siiami 2× rohkem kui angoora, aga 3× vähem kui pärsia; siberi 13 võrra vähem kui pärsia. Leia iga tõu arv.",
+        solution: "$x + 2x + 6x + (6x-13) = 47 \\implies x = 4$. Angoora 4, siiami 8, pärsia 24, siberi 11.",
+        rubric: [
+          { step: "Võrrandi koostamine, lahendamine ja kontroll", pts: 8 }
+        ]
+      },
+      {
+        id: "2015-4", year: 2015, number: 4, points: 6, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 4. (6 punkti)",
+        statement: "Täisnurkse trapetsi alused on $2\\text{ m}$ ja $3\\text{ m}$, lühem haar $6\\text{ m}$. Leia pindala ja pikema diagonaaliga tekkinud kolmnurkade pindalade suhe.",
+        solution: "$S = 15\\text{ m}^2$. Kolmnurgad $9\\text{ m}^2$ ja $6\\text{ m}^2$, suhe $3:2$ (või $2:3$).",
+        rubric: [
+          { step: "Joonis ja trapetsi pindala (15 m²)", pts: 3 },
+          { step: "Kolmnurkade pindalad ja suhe (2:3 või 3:2)", pts: 3 }
+        ]
+      },
+      {
+        id: "2015-5", year: 2015, number: 5, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Viljandimaal (3590 km²) kasvas 2010. a karuputke 290 ha-l (riigimaa 7%, eramaa 72%, muu 21%). 2015. a eesmärk 180 ha.",
+        solution: "1. $20,3\\text{ ha}$; 2. $10,3$ korda; 3. $0,1\\%$; 4. väheneb $37,9\\%$.",
+        rubric: [
+          { step: "Alapunktid 1–4 (à 2 punkti)", pts: 8 }
+        ]
+      },
+      {
+        id: "2015-6", year: 2015, number: 6, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Funktsiooni $y=ax^2+c$ haripunkt on $H(0; -2)$ ja punkt $A(2; 6)$ asub graafikul. Leia valem, nullkohad, joonesta ja kontrolli, kas $y=2x-4$ lõikab graafikut.",
+        solution: "$y = 2x^2 - 2$. Nullkohad $\\pm 1$. Sirge $y=2x-4$ ei lõika parabooli.",
+        rubric: [
+          { step: "Kordajad, valem, nullkohad, graafik ja lõikumise põhjendus", pts: 10 }
+        ]
+      },
+      {
+        id: "2015-7", year: 2015, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Korrapärase nelinurkse püramiidi põhja diagonaal on 10 cm, külgserv 13 cm. Karp on põhiservaga 8 cm ja küünlast 1 cm kõrgem. Leia kõrgus, ruumalad ja kas silinder ($750\\text{ cm}^3$) mahub karpi.",
+        solution: "Küünla kõrgus $12\\text{ cm}$, karbi kõrgus $13\\text{ cm}$. $V_{\\text{küünal}}=200\\text{ cm}^3, V_{\\text{karp}}=832\\text{ cm}^3$. Silinder ei mahu.",
+        rubric: [
+          { step: "Kõrgused, ruumalad ja silindri võrdlus", pts: 10 }
+        ]
+      },
+
+      // 2014
+      {
+        id: "2014-1", year: 2014, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Lihtsusta $\\left(\\frac{a-b}{a+b} - \\frac{a+b}{a-b}\\right)(a^2-b^2)$ ja arvuta väärtus, kui $a=10^2\\cdot 10^{-3}, b=(-5)^1$.",
+        solution: "$-4ab$. Kui $a=0,1, b=-5$, siis $-4(0,1)(-5) = 2$.",
+        rubric: [
+          { step: "Lihtsustamine (-4ab)", pts: 6 },
+          { step: "Väärtuse arvutamine (2)", pts: 2 }
+        ]
+      },
+      {
+        id: "2014-2", year: 2014, number: 2, points: 8, isOptional: false,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "On antud $y=x^2-2x-3$. Leia nullkohad, haripunkt, $y$-telje lõikepunkt ja joonesta graafik.",
+        solution: "Nullkohad $-1$ ja $3$, $H(1; -4)$, $L(0; -3)$.",
+        rubric: [
+          { step: "Nullkohad, haripunkt, y-telje lõikepunkt ja graafik", pts: 8 }
+        ]
+      },
+      {
+        id: "2014-3", year: 2014, number: 3, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Lillepeenra keskosa on ruut diagonaaliga $4\\text{ m}$, igal küljel poolring. Leia peenra pindala ja mitu päevalille mahub diagonaalile (vahe $25\\text{ cm}$).",
+        solution: "$S = 4(\\pi + 2) \\approx 20,6\\text{ m}^2$. $400:25 + 1 = 17$ taime.",
+        rubric: [
+          { step: "Peenra pindala (~20,6 m²)", pts: 5 },
+          { step: "Päevalillede arv (17)", pts: 3 }
+        ]
+      },
+      {
+        id: "2014-4", year: 2014, number: 4, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "2 kg viinamarju ja 1 kg pirne maksab 5 €. 0,5 kg viinamarju ja 1,2 kg pirne maksab 2,58 €. Leia kilohinnad.",
+        solution: "Viinamarjad $1,80\\text{ €/kg}$, pirnid $1,40\\text{ €/kg}$.",
+        rubric: [
+          { step: "Võrrandisüsteem, lahendamine ja kontroll", pts: 8 }
+        ]
+      },
+      {
+        id: "2014-5", year: 2014, number: 5, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "2012. a kinostatistika: 2,5 mln külastust, pilet 4,1 €, vaadatuim Eesti film 'Seenelkäik'. Filmid 2009–2012: 313, 294, 301, 332.",
+        solution: "1. Seenelkäik; 2. $10\\,250\\,000\\text{ €}$; 3. $310$; 4. $8,4\\%$; 5. vähenes $23\\%$.",
+        rubric: [
+          { step: "Kõik 5 alapunkti kokku", pts: 8 }
+        ]
+      },
+      {
+        id: "2014-6", year: 2014, number: 6, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Kolme sõbra taskuraha aprillis: $y=-1,5x+25$, teine $15\\text{ €}$ (jagub kuu lõpuni), kolmas $5\\text{ €}$ (+0,50 €/päev). Leia, millal esimesel raha otsa saab, koosta valemid ja põhjenda veekeskuse pilet (10 €).",
+        solution: "1. 17. aprillil (1 €). 2. $y=-0,5x+15$ ja $y=0,5x+5$. 3. 10. aprillil on kõigil 10 €.",
+        rubric: [
+          { step: "Kuupäev, graafikud, valemid ja põhjendus", pts: 10 }
+        ]
+      },
+      {
+        id: "2014-7", year: 2014, number: 7, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Suure risttahuka põhiservad 50 cm ja 30 cm, $V=18\\,000\\text{ cm}^3$. Väikese põhi sarnane (suhe 5:2), kõrgus 3 cm väiksem. Leia suure külgpindala, väikese ruumala ja vähim paberikulu (1 m laiune rull).",
+        solution: "1. $S_k = 1920\\text{ cm}^2$. 2. $V = 2160\\text{ cm}^3$. 3. $54\\text{ cm}$.",
+        rubric: [
+          { step: "Külgpindala, väikese karbi ruumala ja vähim paberikulu (54 cm)", pts: 10 }
+        ]
+      },
+
+      // 2013
+      {
+        id: "2013-1", year: 2013, number: 1, points: 8, isOptional: false,
+        topic: "Ratsionaalavaldised",
+        title: "Ülesanne 1. (8 punkti)",
+        statement: "Lihtsusta $\\left(\\frac{2b}{b^2-a^2} - \\frac{1}{b-a}\\right)\\cdot\\frac{a^2+2ab+b^2}{a}$ ja arvuta väärtus, kui $a=(-2)^3, b=(-3)^2$.",
+        solution: "$\\frac{b-a}{(b-a)(b+a)}\\cdot\\frac{(a+b)^2}{a} = \\frac{a+b}{a}$. Kui $a=-8, b=9$, siis $-\\frac{1}{8}$.",
+        rubric: []
+      },
+      {
+        id: "2013-2", year: 2013, number: 2, points: 8, isOptional: false,
+        topic: "Võrrandid ja võrrandisüsteemid",
+        title: "Ülesanne 2. (8 punkti)",
+        statement: "Lahenda ja kontrolli: $\\begin{cases} 2(x-0,5y)-y=6 \\\\ 3x+y=5 \\end{cases}$.",
+        solution: "$x-y=3$ ja $3x+y=5 \\implies x=2, y=-1$.",
+        rubric: []
+      },
+      {
+        id: "2013-3", year: 2013, number: 3, points: 8, isOptional: false,
+        topic: "Tasapinnalised kujundid",
+        title: "Ülesanne 3. (8 punkti)",
+        statement: "Ristküliku üks külg on teisest 31 cm pikem ja $P=98\\text{ cm}$. Leia küljed ja diagonaal.",
+        solution: "Küljed $9\\text{ cm}$ ja $40\\text{ cm}$. Diagonaal $\\sqrt{9^2+40^2} = 41\\text{ cm}$.",
+        rubric: []
+      },
+      {
+        id: "2013-4", year: 2013, number: 4, points: 8, isOptional: false,
+        topic: "Protsent, tõenäosus ja andmed",
+        title: "Ülesanne 4. (8 punkti)",
+        statement: "30 m jooksu tulemused (10 võistlejat): 5,1; 5,3; 5,6; 5,6; 5,6; 5,7; 5,8; 5,9; 6,2; 6,3 s. Leia puuduv tulp, keskmine, halvemate % ja parima kiirus.",
+        solution: "Puudub 8. koht (5,9 s). Keskmine $5,71\\text{ s}$. Halvemaid $40\\%$. Parima kiirus $5,9\\text{ m/s}$.",
+        rubric: []
+      },
+      {
+        id: "2013-5", year: 2013, number: 5, points: 8, isOptional: false,
+        topic: "Tekstülesanded",
+        title: "Ülesanne 5. (8 punkti)",
+        statement: "Õunakook: 320 g jahu, 200 g suhkrut, 180 g võid, 4 muna (30 g), 8 õuna (100 g). Küpsetamisel kaotab $\\frac{1}{9}$. Leia taina kaal, koogi kaal ja kogused 5 muna jaoks.",
+        solution: "Tainas $1620\\text{ g}$, kook $1440\\text{ g}$. 5 muna jaoks: 400 g jahu, 250 g suhkrut, 225 g võid, 10 õuna.",
+        rubric: []
+      },
+      {
+        id: "2013-6", year: 2013, number: 6, points: 10, isOptional: true,
+        topic: "Ruumilised kujundid",
+        title: "Ülesanne 6. (10 punkti)",
+        statement: "Vitamiinikapslid on silindrid poolkerakujuliste otstega. Võrdle kapslipurgi (50 tk, 9,50 €) ja vedeliku (240 ml, 6,30 €, päevas 8 ml) päevase annuse hinda.",
+        solution: "Kapsel: $9,50 : 50 = 0,19\\text{ €/päev}$. Vedelik: $6,30 : 30 = 0,21\\text{ €/päev}$. Kapslid on soodsamad.",
+        rubric: []
+      },
+      {
+        id: "2013-7", year: 2013, number: 7, points: 10, isOptional: true,
+        topic: "Funktsioonid ja nende graafikud",
+        title: "Ülesanne 7. (10 punkti)",
+        statement: "Joonisel on poolik parabool haripunktiga $(1; 4)$ ja $y$-telje lõikepunktiga $(0; 3)$. Leia nullkohad, kordajad $a, b, c$ ja võrdle nullkohtade korrutist funktsiooniga $y=2x^2+3x-2$.",
+        solution: "Nullkohad $-1$ ja $3$ (korrutis $-3$). $y = -x^2 + 2x + 3$. Teise funktsiooni korrutis on $\\frac{-2}{2} = -1$, mis on suurem.",
+        rubric: []
+      }
+    ];
+
+    const STORAGE_KEY = "mat_eksamid_2013_2026_solved";
+    let solvedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const yearFilter = document.getElementById("yearFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const searchInput = document.getElementById("searchInput");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const gradeBanner = document.getElementById("gradeBanner");
+    const statsLine = document.getElementById("statsLine");
+    const solvedCountEl = document.getElementById("solvedCount");
+    const totalCountEl = document.getElementById("totalCount");
+    const progressBar = document.getElementById("progressBar");
+
+    const years = [...new Set(PROBLEMS.map(p => p.year))].sort((a, b) => b - a);
+    years.forEach(y => {
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = y;
+      yearFilter.appendChild(opt);
+    });
+
+    const topics = [...new Set(PROBLEMS.map(p => p.topic))].sort((a, b) => a.localeCompare(b, "et"));
+    topics.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      topicFilter.appendChild(opt);
+    });
+
+    function saveSolved() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...solvedSet]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = PROBLEMS.length;
+      const done = [...solvedSet].filter(id => PROBLEMS.some(p => p.id === id)).length;
+      solvedCountEl.textContent = done;
+      totalCountEl.textContent = total;
+      progressBar.style.width = total ? `${(done / total) * 100}%` : "0%";
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function render() {
+      const selectedYear = yearFilter.value;
+      const selectedTopic = topicFilter.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      if (selectedYear !== "all") {
+        gradeBanner.style.display = "block";
+        gradeBanner.innerHTML = `<strong>${selectedYear}. aasta eksam:</strong> ${GRADE_SCALES[selectedYear] || GRADE_SCALES.default}`;
+      } else {
+        gradeBanner.style.display = "none";
+      }
+
+      let filtered = PROBLEMS.filter(p => {
+        if (selectedYear !== "all" && String(p.year) !== selectedYear) return false;
+        if (selectedTopic !== "all" && p.topic !== selectedTopic) return false;
+        if (q && !(p.title + " " + p.topic + " " + p.statement + " " + p.solution).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (selectedYear !== "all") {
+        filtered.sort((a, b) => a.number - b.number);
+      } else {
+        filtered.sort((a, b) => b.year - a.year || a.number - b.number);
+      }
+
+      statsLine.textContent = `Kuvatakse ${filtered.length} ülesannet` + (selectedYear !== "all" ? " (eksamivihiku järjekorras)" : "");
+      cardsContainer.innerHTML = "";
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `<div class="empty-state">Valitud filtritega ülesandeid ei leitud.</div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const isSolved = solvedSet.has(p.id);
+        const card = document.createElement("article");
+        card.className = "card" + (isSolved ? " solved" : "");
+
+        const rubricHtml = p.rubric && p.rubric.length
+          ? `<table class="rubric-table">
+              <thead><tr><th>Hinnatav oskus / samm</th><th>Punktid</th></tr></thead>
+              <tbody>
+                ${p.rubric.map(r => `<tr><td>${r.step}</td><td class="rubric-pts">${r.pts} p</td></tr>`).join("")}
+              </tbody>
+             </table>`
+          : `<p style="margin:0;color:#92400e;">Selle aasta ametlikku hindamisjuhendit ei ole kaasas.</p>`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="badges">
+              <span class="badge badge-year">${p.year}</span>
+              <span class="badge">${p.topic}</span>
+              <span class="badge ${p.isOptional ? "badge-optional" : ""}">
+                ${p.isOptional ? "★ Valikülesanne · 10 p" : p.points + " p"}
+              </span>
+            </div>
+            <label class="solved-toggle">
+              <input type="checkbox" data-id="${p.id}" ${isSolved ? "checked" : ""} />
+              Lahendatud
+            </label>
+          </div>
+          <h2 class="card-title">${p.title}</h2>
+          <p class="statement">${p.statement}</p>
+          <div class="actions">
+            <button class="btn btn-primary" data-toggle="sol-${p.id}">Näita lahendust</button>
+            <button class="btn" data-toggle="rub-${p.id}">Hindamismaatriks</button>
+          </div>
+          <div class="panel panel-solution" id="sol-${p.id}">${p.solution}</div>
+          <div class="panel panel-rubric" id="rub-${p.id}">${rubricHtml}</div>
+        `;
+
+        card.querySelector('input[type="checkbox"]').addEventListener("change", (e) => {
+          if (e.target.checked) solvedSet.add(p.id);
+          else solvedSet.delete(p.id);
+          card.classList.toggle("solved", e.target.checked);
+          saveSolved();
+        });
+
+        card.querySelectorAll("[data-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.getAttribute("data-toggle"));
+            target.classList.toggle("open");
+            if (target.classList.contains("open")) renderMath(target);
+          });
+        });
+
+        cardsContainer.appendChild(card);
+        renderMath(card);
+      });
+    }
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (confirm("Kas soovid kõik märgitud edusammud kustutada?")) {
+        solvedSet.clear();
+        saveSolved();
+        render();
+      }
+    });
+
+    yearFilter.addEventListener("change", render);
+    topicFilter.addEventListener("change", render);
+    searchInput.addEventListener("input", render);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateProgress();
+      render();
+    });
+  </script>
+</body>
+</html>
